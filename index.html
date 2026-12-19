@@ -713,6 +713,25 @@ td.links a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max
   .pair { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 }
 
+/* Date range filter (quick range + from/to), sits after Clear filters */
+.date-range { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-left: 6px; padding-left: 14px; border-left: 1px solid var(--rule); }
+.field input[type="date"] {
+  font: inherit;
+  font-size: .92rem;
+  padding: 6px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  height: 38px;
+  min-width: 0;
+  max-width: 160px;
+}
+@media (max-width: 700px) {
+  .date-range { margin-left: 0; padding-left: 0; border-left: 0; width: 100%; }
+  .field input[type="date"] { max-width: 44vw; }
+}
+
   </style>
 <script data-goatcounter="https://collegesports.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><meta name="google-site-verification" content="zzpZiftiVmBnrDzUecNj8ij7szdm77JeUmLhd9R7tyU" />
 <meta name="google-site-verification" content="oG6E8SXXxMTlKOsM240vquDqIozrFYj9667DlMl3ddY" /></head>
@@ -795,6 +814,20 @@ td.links a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max
             <select id="filter-state"><option value="">All states</option></select>
           </div>
           <button type="button" class="btn-clear" id="clear-filters">Clear filters</button>
+          <div class="date-range" role="group" aria-label="Announcement date range">
+            <div class="field">
+              <label for="filter-range">Quick range</label>
+              <select id="filter-range"><option value="">Custom / All dates</option><option value="month">This month</option><option value="d30">Last 30 days</option><option value="m3">Last 3 months</option><option value="m6">Last 6 months</option><option value="y1">Last year</option></select>
+            </div>
+            <div class="field">
+              <label for="filter-from">From</label>
+              <input type="date" id="filter-from">
+            </div>
+            <div class="field">
+              <label for="filter-to">To</label>
+              <input type="date" id="filter-to">
+            </div>
+          </div>
         </div>
         <div class="toggles">
           <button type="button" class="toggle" id="tg-new" aria-pressed="false">Not on Steve&rsquo;s sheet <span class="count" id="tg-new-n"></span></button>
@@ -867,10 +900,10 @@ td.links a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max
   var GENDER_LABEL = { W: "All women's", M: "All men's", Coed: "All co-ed" };
   var KIND_LABEL = { add: "Added", drop: "Dropped", rein: "Reinstated" };
   var GOV_LABEL = { sanctioned: "NCAA/NAIA championship", emerging: "NCAA/NAIA emerging", not: "Not NCAA/NAIA sanctioned" };
-  var state = { count: "records", school: "", q: "", kind: "", div: "", sport: "", gov: "", year: "", fs: "", st: "", isNew: false, isCor: false, isMem: false, isClosed: false, isLeft: false, isAllDrop: false, sort: "date", dir: "desc", shown: PAGE };
+  var state = { count: "records", school: "", q: "", kind: "", div: "", sport: "", gov: "", year: "", from: "", to: "", range: "", fs: "", st: "", isNew: false, isCor: false, isMem: false, isClosed: false, isLeft: false, isAllDrop: false, sort: "date", dir: "desc", shown: PAGE };
   var $ = function (id) { return document.getElementById(id); };
   var el = { search: $("search"), kind: $("filter-kind"), div: $("filter-div"), sport: $("filter-sport"), gov: $("filter-gov"),
-    year: $("filter-year"), fs: $("filter-fs"), st: $("filter-state"), clear: $("clear-filters"), meta: $("results-meta"), tbody: $("tbody"),
+    year: $("filter-year"), range: $("filter-range"), from: $("filter-from"), to: $("filter-to"), fs: $("filter-fs"), st: $("filter-state"), clear: $("clear-filters"), meta: $("results-meta"), tbody: $("tbody"),
     empty: $("empty"), pills: $("div-pills"), years: $("year-bars"), yearNote: $("year-note"), tgNew: $("tg-new"), tgCor: $("tg-cor"), tgMem: $("tg-mem"), tgClosed: $("tg-closed"), tgLeft: $("tg-left"), tgAllDrop: $("tg-alldrop"),
     more: $("more-wrap"), moreBtn: $("more-btn") };
 
@@ -905,6 +938,7 @@ td.links a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max
     if (state.kind && r.k !== state.kind) return false;
     if (state.div && r.d !== state.div) return false;
     if (state.year && String(r.y) !== state.year) return false;
+    if ((state.from || state.to) && (!r.dt || (state.from && r.dt < state.from) || (state.to && r.dt > state.to))) return false;
     if (state.st && r.st !== state.st) return false;
     if (state.isNew && r.o !== "csw") return false;
     if (state.isCor && !r.c.length) return false;
@@ -1058,7 +1092,7 @@ td.links a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max
     syncControls(); renderStats(); renderPills(); renderYears(); renderArrows(); renderSchoolBar(); writeQuery();
   }
   function otherFilters() {
-    return !!(state.q || state.kind || state.div || state.sport || state.gov || state.year || state.fs || state.st || state.isNew || state.isCor || state.isMem || state.isClosed || state.isLeft || state.isAllDrop);
+    return !!(state.q || state.kind || state.div || state.sport || state.gov || state.year || state.from || state.to || state.fs || state.st || state.isNew || state.isCor || state.isMem || state.isClosed || state.isLeft || state.isAllDrop);
   }
   function renderSchoolBar() {
     var bar = $("school-bar");
@@ -1145,6 +1179,7 @@ td.links a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max
   function syncControls() {
     el.search.value = state.q; el.kind.value = state.kind; el.div.value = state.div; el.sport.value = state.sport;
     el.gov.value = state.gov; el.year.value = state.year; el.st.value = state.st;
+    el.range.value = state.range; el.from.value = state.from; el.to.value = state.to;
     el.tgNew.setAttribute("aria-pressed", String(state.isNew)); el.tgCor.setAttribute("aria-pressed", String(state.isCor)); el.tgMem.setAttribute("aria-pressed", String(state.isMem)); el.tgClosed.setAttribute("aria-pressed", String(state.isClosed)); el.tgLeft.setAttribute("aria-pressed", String(state.isLeft)); el.tgAllDrop.setAttribute("aria-pressed", String(state.isAllDrop));
     el.fs.value = state.fs;
   }
@@ -1155,7 +1190,7 @@ td.links a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max
     if (!box || !items.length) { if (box) box.hidden = true; return; }
     box.hidden = false;
     var days = META.whatsNewDays || 14;
-    lede.textContent = items.length + " entr" + (items.length === 1 ? "y" : "ies") + " added to this tracker in the last " + days + " days.";
+    lede.textContent = items.length + " entr" + (items.length === 1 ? "y" : "ies") + " added to this tracker in the last " + days + " days \u2014 both new announcements and older ones recently caught and backfilled.";
     list.innerHTML = items.map(function (it) {
       var kind = KIND_LABEL[it.k] || it.k;
       var bits = [];
@@ -1174,6 +1209,11 @@ td.links a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max
     state.count = p.get("count") === "sports" ? "sports" : "records";
     ["q", "kind", "div", "sport", "gov", "year", "fs"].forEach(function (k) { if (p.has(k)) state[k] = p.get(k) || ""; });
     if (p.has("state")) state.st = p.get("state") || "";
+    ["from", "to"].forEach(function (k) { var v = p.get(k) || ""; state[k] = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : ""; });
+    var rg = p.get("range") || "";
+    state.range = ["month", "d30", "m3", "m6", "y1"].indexOf(rg) >= 0 ? rg : "";
+    if (state.range) { var rdd = rangeDates(state.range); state.from = rdd[0]; state.to = rdd[1]; }
+    if ((state.from || state.to) && state.year) state.year = "";
     state.isNew = p.get("new") === "1"; state.isCor = p.get("cor") === "1"; state.isMem = p.get("mem") === "1"; state.isClosed = p.get("closed") === "1"; state.isLeft = p.get("left") === "1"; state.isAllDrop = p.get("alldrop") === "1";
     if (p.has("sort")) state.sort = p.get("sort"); if (p.get("dir") === "asc") state.dir = "asc";
   }
@@ -1183,6 +1223,8 @@ td.links a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max
     if (state.count === "sports") p.set("count", "sports");
     ["q", "kind", "div", "sport", "gov", "year", "fs"].forEach(function (k) { if (state[k]) p.set(k, state[k]); });
     if (state.st) p.set("state", state.st);
+    if (state.range) p.set("range", state.range);
+    if (state.from) p.set("from", state.from); if (state.to) p.set("to", state.to);
     if (state.isNew) p.set("new", "1"); if (state.isCor) p.set("cor", "1"); if (state.isMem) p.set("mem", "1"); if (state.isClosed) p.set("closed", "1"); if (state.isLeft) p.set("left", "1"); if (state.isAllDrop) p.set("alldrop", "1");
     if (state.sort !== "date") p.set("sort", state.sort); if (state.dir !== "desc") p.set("dir", state.dir);
     var qs = p.toString();
@@ -1195,7 +1237,7 @@ td.links a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max
   }
   var pushNext = false;
   function resetState() {
-    state.count = "records"; state.school = state.q = state.kind = state.div = state.sport = state.gov = state.year = state.fs = state.st = "";
+    state.count = "records"; state.school = state.q = state.kind = state.div = state.sport = state.gov = state.year = state.from = state.to = state.range = state.fs = state.st = "";
     state.isNew = state.isCor = state.isMem = state.isClosed = state.isLeft = state.isAllDrop = false; state.sort = "date"; state.dir = "desc";
   }
   function showSchool(sc) {
@@ -1207,7 +1249,38 @@ td.links a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max
   var t = null;
   el.search.addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { state.q = el.search.value.trim(); apply(); }, 120); });
   [["kind", el.kind], ["div", el.div], ["sport", el.sport], ["gov", el.gov], ["year", el.year], ["fs", el.fs], ["st", el.st]].forEach(function (p) {
-    p[1].addEventListener("change", function () { state[p[0]] = p[1].value; apply(); });
+    p[1].addEventListener("change", function () { state[p[0]] = p[1].value; if (p[0] === "year" && state.year) clearRange(); apply(); });
+  });
+
+  // ---- date range (quick range presets + from/to), by announcement date r.dt, inclusive ----------
+  function isoLocal(d) { var m = d.getMonth() + 1, dd = d.getDate(); return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (dd < 10 ? "0" : "") + dd; }
+  function shiftMonths(d, n) {
+    var y = d.getFullYear(), m = d.getMonth() + n, day = d.getDate();
+    var last = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(day, last));
+  }
+  function rangeDates(key) {
+    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), from = today;
+    if (key === "month") from = new Date(today.getFullYear(), today.getMonth(), 1);
+    else if (key === "d30") from = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 30);
+    else if (key === "m3") from = shiftMonths(today, -3);
+    else if (key === "m6") from = shiftMonths(today, -6);
+    else if (key === "y1") from = shiftMonths(today, -12);
+    return [isoLocal(from), isoLocal(today)];
+  }
+  function clearRange() { state.from = state.to = state.range = ""; }
+  el.range.addEventListener("change", function () {
+    state.range = el.range.value;
+    if (state.range) { var rd = rangeDates(state.range); state.from = rd[0]; state.to = rd[1]; state.year = ""; }
+    else { state.from = state.to = ""; }
+    apply();
+  });
+  [["from", el.from], ["to", el.to]].forEach(function (p) {
+    p[1].addEventListener("change", function () {
+      state[p[0]] = p[1].value || ""; state.range = "";
+      if (state.from || state.to) state.year = "";
+      apply();
+    });
   });
   el.tgNew.addEventListener("click", function () { state.isNew = !state.isNew; apply(); });
   el.tgMem.addEventListener("click", function () { state.isMem = !state.isMem; apply(); });
@@ -1215,9 +1288,9 @@ td.links a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max
   el.tgLeft.addEventListener("click", function () { state.isLeft = !state.isLeft; apply(); });
   el.tgAllDrop.addEventListener("click", function () { state.isAllDrop = !state.isAllDrop; apply(); });
   el.tgCor.addEventListener("click", function () { state.isCor = !state.isCor; apply(); });
-  el.clear.addEventListener("click", function () { if (state.school) pushNext = true; state.school = ""; state.q = state.kind = state.div = state.sport = state.gov = state.year = state.fs = state.st = ""; state.isNew = state.isCor = state.isMem = state.isClosed = state.isLeft = state.isAllDrop = false; state.sort = "date"; state.dir = "desc"; apply(); });
+  el.clear.addEventListener("click", function () { if (state.school) pushNext = true; state.school = ""; state.q = state.kind = state.div = state.sport = state.gov = state.year = state.fs = state.st = ""; state.from = state.to = state.range = ""; state.isNew = state.isCor = state.isMem = state.isClosed = state.isLeft = state.isAllDrop = false; state.sort = "date"; state.dir = "desc"; apply(); });
   el.pills.addEventListener("click", function (e) { var b = e.target.closest("button[data-div]"); if (b) { state.div = b.getAttribute("data-div"); apply(); } });
-  el.years.addEventListener("click", function (e) { var b = e.target.closest("button[data-year]"); if (b) { var y = b.getAttribute("data-year"); state.year = state.year === y ? "" : y; apply(); } });
+  el.years.addEventListener("click", function (e) { var b = e.target.closest("button[data-year]"); if (b) { var y = b.getAttribute("data-year"); state.year = state.year === y ? "" : y; if (state.year) clearRange(); apply(); } });
   $("thead").addEventListener("click", function (e) {
     var th = e.target.closest("th.sortable"); if (!th) return;
     var k = th.getAttribute("data-sort");
@@ -1247,7 +1320,7 @@ td.links a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max
     var target = DATA.filter(function (r) { return r.id === id; })[0];
     if (!target) return;
     if (state.school && target._sc !== state.school) state.school = "";
-    state.q = state.kind = state.div = state.sport = state.gov = state.year = state.st = "";
+    state.q = state.kind = state.div = state.sport = state.gov = state.year = state.from = state.to = state.range = state.st = "";
     state.isNew = state.isCor = state.isMem = state.isClosed = state.isLeft = state.isAllDrop = false; state.fs = "";
     state.sort = "date"; state.dir = "desc";
     apply();
