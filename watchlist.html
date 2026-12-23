@@ -1,0 +1,1292 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Watch list &mdash; College Sports Watch</title><meta name="description" content="College Sports Watch list of NCAA and NAIA club programs and official school plans that are not yet confirmed varsity additions, drops, or reinstatements."><link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><style>:root {
+  --paper: #f2eee4;
+  --paper-2: #e7e0d2;
+  --card: #fffcf6;
+  --ink: #1b1712;
+  --ink-soft: #5a544a;
+  --rule: #d3c9b6;
+  --rule-strong: #b9ae98;
+  --pine: #16352c;
+  --pine-2: #1f4a3d;
+  --pine-3: #2a5c4c;
+  --gold: #a37b2e;
+  --gold-soft: #ead9b0;
+  --add: #1a6848;
+  --add-bg: #e3f0e9;
+  --drop: #8c2c28;
+  --drop-bg: #f6e6e4;
+  --link: #1c4e86;
+  --link-hover: #12365e;
+  
+  --shadow: 0 1px 2px rgba(27,23,18,.06), 0 8px 24px rgba(27,23,18,.06);
+  --sans: "Segoe UI", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, ui-serif, serif;
+  --mono: "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", monospace;
+}
+:root { --focus: #c45c12; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 400px at 50% -80px, rgba(255,255,255,.55), transparent 60%),
+    var(--paper);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+.page { max-width: 1240px; margin: 0 auto; padding: 0 20px 64px; }
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Header */
+.mast {
+  background: var(--pine);
+  color: #f6f1e6;
+  margin: 0 -20px;
+  padding: 28px 20px 32px;
+  border-bottom: 4px solid var(--gold);
+}
+.mast-inner { max-width: 1240px; margin: 0 auto; }
+.kicker {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  font-weight: 600;
+}
+.mast h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  line-height: 1.15;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+.lede {
+  margin: 0 0 10px;
+  max-width: 72ch;
+  font-size: 1.02rem;
+  color: #efe8d8;
+}
+.lede strong { color: #fff; font-weight: 600; }
+.asof {
+  margin: 0;
+  font-size: .9rem;
+  color: #ddd4c0;
+  max-width: 80ch;
+}
+.mock-banner {
+  background: #efe3c4;
+  color: #3d3116;
+  border: 1px solid #d9c58a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 18px 0 0;
+  font-size: .92rem;
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 24px 0 8px;
+}
+@media (min-width: 860px) {
+  .stats { grid-template-columns: 280px 1fr; align-items: stretch; }
+}
+.stat-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 14px 16px 12px;
+  box-shadow: var(--shadow);
+}
+.stat-card.wide { grid-column: 1 / -1; }
+.stat-card .n {
+  font-variant-numeric: tabular-nums;
+  font-size: 2rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+}
+.stat-card.add .n { color: var(--add); }
+.stat-card.drop .n { color: var(--drop); }
+.stat-card .lbl {
+  display: block;
+  margin-top: 6px;
+  font-size: .78rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.panel {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 14px 16px 12px;
+  box-shadow: var(--shadow);
+}
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+.tab-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.pill:hover { border-color: var(--pine-3); background: #f6f3eb; }
+.pill[aria-pressed="true"] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: #f6f1e6;
+}
+.pill .count {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  margin-left: 4px;
+}
+.pill[aria-pressed="true"] .count { color: var(--gold-soft); }
+.years { display: flex; align-items: flex-end; gap: 8px; height: 88px; margin-top: 4px; }
+.year-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  height: 100%;
+}
+.year-col .bar-wrap {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+}
+.year-col .bar {
+  width: 100%;
+  background: var(--pine-3);
+  border-radius: 3px 3px 0 0;
+  min-height: 2px;
+}
+.year-col:hover .bar { background: var(--pine); }
+.year-col[aria-pressed="true"] .bar { background: var(--gold); }
+.year-col .ylbl {
+  font-size: 11px;
+  color: #3a342b;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.year-col .yn {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  font-weight: 650;
+}
+.year-note {
+  margin: 8px 0 0;
+  font-size: .8rem;
+  color: var(--ink-soft);
+}
+
+/* Controls */
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(242,238,228,.97);
+  backdrop-filter: blur(10px);
+  margin: 18px -20px 0;
+  padding: 12px 20px 14px;
+  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 8px 16px -12px rgba(27,23,18,.35);
+}
+.controls-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  gap: 10px;
+}
+.search {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  padding: 10px 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+.search::placeholder { color: #8a8376; }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.field label {
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.field select {
+  font: inherit;
+  font-size: .92rem;
+  padding: 7px 28px 7px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  max-width: 220px;
+}
+.field.sport select { max-width: 260px; }
+.btn-clear {
+  font: inherit;
+  font-size: .88rem;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  height: 38px;
+}
+.btn-clear:hover { background: #fff; }
+
+.results-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 16px 0 8px;
+  font-size: .92rem;
+  color: var(--ink-soft);
+}
+.results-meta strong { color: var(--ink); font-weight: 650; }
+.results-meta .rm-lines { display: flex; flex-direction: column; gap: 2px; min-width: 0; max-width: 100%; }
+.results-meta .rm-line { line-height: 1.35; }
+.results-meta .rm-secondary { font-size: .86em; opacity: .85; }
+.results-meta .rm-secondary strong { font-weight: 600; }
+@media (max-width: 420px) { .results-meta .rm-lines { font-size: clamp(.72rem, 3vw, .84rem); } }
+
+/* Table */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+  min-width: 860px;
+}
+table.data th, table.data td {
+  text-align: left;
+  padding: 9px 12px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+table.data th {
+  background: #f7f3ea;
+  font-size: .72rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 700;
+  white-space: nowrap;
+  z-index: 1;
+}
+table.data th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+table.data th.sortable:hover { color: var(--ink); }
+table.data th .arrow { margin-left: 4px; color: var(--gold); }
+table.data tbody tr:hover { background: #f6f1e6; }
+table.data tbody tr:last-child td { border-bottom: 0; }
+.kind {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.kind.add { background: var(--add-bg); color: var(--add); }
+.kind.drop { background: var(--drop-bg); color: var(--drop); }
+.school { font-weight: 650; }
+.sub {
+  display: block;
+  font-weight: 400;
+  font-size: .8rem;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+.tab-chip {
+  font-size: .78rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.date { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+.notes { color: var(--ink-soft); }
+.note-tag {
+  display: inline-block;
+  margin: 0 4px 4px 0;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: #efe8d6;
+  color: #3f382c;
+  font-size: .8rem;
+}
+.links { white-space: nowrap; }
+.links a { margin-right: 8px; }
+.sport-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--pine-2);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-align: left;
+}
+.sport-btn:hover { color: var(--pine); }
+.empty {
+  padding: 36px 16px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+/* Enrollment */
+.enrollment {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 2px solid var(--rule);
+}
+.enrollment h2 {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.enrollment .explain {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  max-width: 70ch;
+}
+table.enroll { min-width: 720px; }
+.num { font-variant-numeric: tabular-nums; text-align: right !important; }
+.neg { color: var(--drop); }
+
+footer.site {
+  margin-top: 36px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font-size: .86rem;
+}
+
+@media (max-width: 700px) {
+  .mast { padding: 22px 16px 24px; }
+  .page { padding-left: 16px; padding-right: 16px; }
+  .controls { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+  .field select { max-width: 46vw; }
+  .stat-card .n { font-size: 1.6rem; }
+  .years { height: 86px; gap: 5px; }
+  .year-col .ylbl, .year-col .yn { font-size: 10px; }
+  .sort-hint { display: none; }
+  table.data { min-width: 0; }
+  table.data thead { display: none; }
+  table.data tr {
+    display: block;
+    padding: 14px 14px 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  table.data tbody tr:hover { background: transparent; }
+  table.data td {
+    display: grid;
+    grid-template-columns: 6.2rem 1fr;
+    gap: 8px;
+    padding: 3px 0;
+    border: 0;
+    white-space: normal;
+    justify-items: start;
+    align-items: start;
+  }
+  table.data td.links { white-space: normal; }
+  table.data td.num { text-align: left !important; }
+  table.data td::before {
+    content: attr(data-label);
+    font-size: .7rem;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 700;
+    padding-top: 3px;
+  }
+}
+/* ---- College Sports Watch styles ---- */
+.mast h1 { margin-bottom: 4px; }
+.mast .subtitle { margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.25; letter-spacing: .01em; color: var(--gold-soft); }
+.mast .byline { margin: 0 0 12px; font-size: .95rem; color: #ddd4c0; }
+.mast .byline a, .mast .toplinks a { color: var(--gold-soft); }
+.mast .toplinks { margin: 10px 0 0; font-size: .88rem; color: #ddd4c0; }
+.credit-grid { display: grid; gap: 14px; margin: 22px 0 6px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .credit-grid { grid-template-columns: 1.15fr 1fr; } }
+.credit-box { background: #fbf6e6; border: 1px solid #dccb98; border-left: 5px solid var(--gold); border-radius: 10px; padding: 14px 18px 12px; box-shadow: var(--shadow); }
+.credit-box h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--pine); }
+.credit-box p { margin: 0 0 8px; font-size: .93rem; max-width: 75ch; }
+.credit-box ul { margin: 0 0 6px; padding-left: 1.15rem; font-size: .9rem; }
+.credit-box li { margin: 0 0 4px; }
+.credit-box.diff { background: var(--card); border-color: var(--rule); border-left-color: var(--pine-3); }
+.credit-box .small { font-size: .82rem; color: var(--ink-soft); }
+.badge { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .03em; padding: 1px 7px; border-radius: 999px; line-height: 1.5; white-space: nowrap; vertical-align: middle; }
+.badge.csw { background: #fff0c9; color: #6b4a00; border: 1px solid #e2c06a; }
+.badge.flag { background: #e8eef7; color: #1c3f6e; border: 1px solid #b9c9e0; }
+.badge.cor { background: transparent; color: #7a5a14; border: 1px dashed #c9a550; cursor: help; font-weight: 600; }
+.badge.s-sanctioned { background: #e3f0e9; color: #14573b; border: 1px solid #b6d6c5; }
+.badge.s-emerging { background: #e7ecf8; color: #28407f; border: 1px solid #bcc8e6; }
+.badge.s-not { background: #f0ece3; color: #5a544a; border: 1px solid #d3c9b6; }
+.badge.s-mixed { background: #f7f1df; color: #5d4a1a; border: 1px solid #dccb98; }
+.toggles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toggle { appearance: none; font: inherit; font-size: .85rem; border: 1px solid var(--rule-strong); background: #fff; color: var(--ink); border-radius: 8px; padding: 7px 11px; cursor: pointer; height: 38px; }
+.toggle .count { font-variant-numeric: tabular-nums; color: var(--ink-soft); margin-left: 4px; }
+.toggle[aria-pressed="true"] { background: #fff0c9; border-color: #c9a550; color: #4a3400; }
+.toggle[aria-pressed="true"] .count { color: #6b4a00; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.sp { display: inline-block; padding: 1px 7px; border-radius: 4px; background: #efe8d6; color: #2f2a20; font-size: .82rem; cursor: pointer; border: 0; font-family: inherit; line-height: 1.5; }
+.sp:hover { background: #e4dac1; }
+.sp .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+.dot.sanctioned { background: #1a6848; } .dot.emerging { background: #3a5bb0; } .dot.not { background: #a39a88; }
+details.more > summary { cursor: pointer; font-size: .8rem; color: var(--link); list-style: none; margin-top: 3px; }
+details.more > summary::-webkit-details-marker { display: none; }
+.statuscell { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
+.srccell { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; font-size: .82rem; }
+.eff { font-size: .78rem; color: var(--ink-soft); display: block; }
+.datenote { display: block; font-size: .78rem; color: #6b5a2c; margin-top: 3px; }
+.more-wrap { text-align: center; padding: 14px; }
+.more-wrap button { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--rule-strong); background: #fff; cursor: pointer; }
+.legend { margin: 8px 0 0; font-size: .8rem; color: var(--ink-soft); }
+.legend .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin: 0 4px 0 10px; }
+.field.wide select { max-width: 280px; }
+.tl { white-space: nowrap; }
+.docpage h1 { font-family: var(--serif); }
+.docpage table.doc { border-collapse: collapse; width: 100%; font-size: .88rem; margin: 8px 0 22px; background: var(--card); }
+.docpage table.doc th, .docpage table.doc td { border: 1px solid var(--rule); padding: 6px 9px; text-align: left; vertical-align: top; }
+.docpage table.doc th { background: #f7f3ea; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+.docpage h2 { font-family: var(--serif); margin-top: 32px; }
+.docpage code { font-family: var(--mono); font-size: .85em; background: #efe8d6; padding: 0 4px; border-radius: 3px; }
+@media (max-width: 700px) {
+  .field.wide select { max-width: 60vw; }
+  .statuscell, .srccell { flex-direction: row; flex-wrap: wrap; }
+}
+
+.badge.mem { background: #e5f1f1; color: #14575a; border: 1px solid #aacfcf; }
+
+table.data { min-width: 1060px; }
+td.c-sports { min-width: 200px; }
+td.c-notes { min-width: 150px; max-width: 230px; }
+td.c-status { min-width: 130px; }
+@media (max-width: 700px) {
+  .controls { position: static; }
+  table.data { min-width: 0; }
+  td.c-sports, td.c-notes, td.c-status { min-width: 0; max-width: none; }
+}
+
+td.school { min-width: 120px; }
+td.links a { display: block; margin-right: 0; }
+@media (min-width: 701px) {
+  table.data { min-width: 0; }
+  table.data .badge { white-space: normal; }
+  td.links { white-space: normal; max-width: 140px; word-break: break-all; }
+  td.c-sports { min-width: 190px; }
+  td.c-notes { min-width: 130px; max-width: 200px; }
+  td.c-status { min-width: 110px; max-width: 150px; }
+}
+@media (min-width: 701px) {
+  td.links { max-width: none; min-width: 120px; word-break: normal; overflow-wrap: anywhere; }
+  td[data-label="Source"] { min-width: 118px; }
+  table.data th, table.data td { padding-left: 9px; padding-right: 9px; }
+  td.c-notes { min-width: 110px; max-width: 180px; }
+  td.c-status { min-width: 100px; max-width: 135px; }
+  td.c-sports { min-width: 175px; }
+  .kind, .badge.mem { font-size: .66rem; }
+}
+
+/* Reinstated type */
+.kind.rein { background: #f3ead0; color: #6b4e12; }
+.stat-card.rein .n { color: #8a6718; }
+.stat-cards { grid-template-columns: 1fr 1fr; }
+@media (min-width: 520px) {
+  .stat-cards { grid-template-columns: 1fr 1fr 1fr; }
+  .stat-card.wide { grid-column: 1 / -1; }
+}
+.pair { margin-top: 4px; font-size: .78rem; line-height: 1.35; max-width: 22ch; white-space: normal; }
+.pair a { color: var(--ink-soft); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.pair a:hover { color: var(--pine); }
+tr.hl td { background: #fff3cc !important; }
+.year-col .bar-wrap { flex-direction: column-reverse; gap: 0; }
+.year-col .bar.add { background: var(--pine-3); }
+.year-col .bar.drop { background: #8c2c28; }
+.year-col .bar.rein { background: var(--gold); }
+.year-col:hover .bar.add { background: var(--pine); }
+.year-col:hover .bar.drop { background: #6e201c; }
+.year-col:hover .bar.rein { background: #8a6718; }
+.year-col[aria-pressed="true"] .bar.add { background: var(--pine); }
+.year-col[aria-pressed="true"] .bar.drop { background: #6e201c; }
+.year-col[aria-pressed="true"] .bar.rein { background: var(--gold); }
+@media (max-width: 700px) {
+  .pair { max-width: none; }
+}
+
+.badge.closed { background: #ece7e1; color: #4a3f36; border: 1px solid #c4b8ac; }
+.toggle#tg-closed[aria-pressed="true"] { background: #ece7e1; border-color: #b7a99c; color: #3d332b; }
+.eff.first-season { display: block; margin-top: 4px; font-size: .8rem; color: var(--ink-soft); }
+.whats-new { margin: 0 0 18px; }
+.wn-inner { background: #f6f3ec; border: 1px solid var(--rule-strong, #d9d0c3); border-left: 4px solid #1a6848; border-radius: 10px; padding: 14px 18px 10px; }
+.whats-new h2 { font-size: 1.05rem; margin: 0 0 2px; color: #143d2e; }
+.wn-lede { margin: 0 0 8px; font-size: .9rem; color: var(--ink-soft, #5c564c); }
+.wn-list { list-style: none; margin: 0; padding: 0; max-height: 240px; overflow: auto; }
+.wn-list li { border-top: 1px solid #e4ddd2; padding: 7px 0; font-size: .88rem; }
+.wn-list li:first-child { border-top: 0; }
+.wn-list a { color: inherit; text-decoration: none; display: block; }
+.wn-list a:hover { color: #143d2e; }
+.wn-list .wn-top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.wn-list .wn-school { font-weight: 650; }
+.wn-list .wn-meta { color: var(--ink-soft, #5c564c); font-size: .8rem; }
+.wn-list .kind { font-size: .66rem; vertical-align: middle; }
+@media (max-width: 720px) {
+  .wn-list { max-height: 200px; }
+}
+
+.badge.left { background: #e6eef6; color: #23405e; border: 1px solid #b4c7da; }
+.toggle#tg-left[aria-pressed="true"] { background: #e6eef6; border-color: #8fa9c3; color: #1b3550; }
+.badge.para { background: #eaf3ea; color: #2b5a2e; border: 1px solid #b6d3b8; }
+.toggle#tg-para[aria-pressed="true"] { background: #eaf3ea; border-color: #8fbb92; color: #204522; }
+
+/* Phone cards: each cell's content is ONE full-width block in the value column (no per-child grid items) */
+td > .cb { min-width: 0; }
+@media (max-width: 700px) {
+  table.data td > .cb { grid-column: 2; width: 100%; min-width: 0; justify-self: stretch; overflow-wrap: anywhere; }
+  table.data td.c-notes > .cb .datenote, table.data td.c-notes > .cb .note-tag { display: block; width: auto; }
+  table.data td.c-notes > .cb .note-tag { display: block; margin-right: 0; }
+  /* Notes: label on its own line, text full width of the card underneath */
+  table.data td.c-notes { grid-template-columns: 1fr; gap: 2px; margin-top: 4px; }
+  table.data td.c-notes::before { grid-column: 1; }
+  table.data td.c-notes > .cb { grid-column: 1; }
+}
+
+
+/* Clickable school name + "Showing all records for ..." bar */
+a.school-link { color: inherit; font: inherit; text-decoration: none; border-bottom: 1px dotted var(--ink-soft, #6b6558); cursor: pointer; }
+a.school-link:hover { color: var(--pine, #14563c); border-bottom-style: solid; }
+a.school-link:focus-visible { outline: 2px solid var(--pine, #14563c); outline-offset: 2px; border-radius: 2px; }
+.school-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 10px; padding: 10px 14px; background: #e9f2ec; border: 1px solid #b6d3c3; border-left: 4px solid #1a6848; border-radius: 10px; font-size: .95rem; color: #143d2e; }
+.school-bar[hidden] { display: none; }
+.school-bar .sb-sep { color: #5b7a6a; }
+.school-bar .sb-clear { appearance: none; border: 1px solid #1a6848; background: #fff; color: #14563c; font: inherit; font-weight: 650; padding: 4px 14px; border-radius: 999px; cursor: pointer; min-height: 32px; }
+.school-bar .sb-clear:hover { background: #1a6848; color: #fff; }
+.school-bar .sb-alt { flex-basis: 100%; font-size: .82rem; color: #3f5a4c; }
+@media (max-width: 700px) {
+  a.school-link { display: inline-block; padding: 4px 0; font-size: 1.02rem; }
+  .school-bar { font-size: .92rem; padding: 10px 12px; }
+  .school-bar .sb-clear { min-height: 40px; padding: 6px 18px; }
+  .school-bar .sb-text { flex-basis: 100%; }
+  .school-bar .sb-sep { display: none; }
+}
+
+
+/* Records / Sports count toggle */
+.count-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 22px 0 -8px; }
+.count-toggle { display: inline-flex; align-items: center; border: 1px solid #1a6848; border-radius: 999px; overflow: hidden; background: #fff; }
+.count-toggle .ct-label { padding: 0 10px 0 14px; font-size: .78rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: #3f5a4c; }
+.count-toggle button { appearance: none; border: 0; border-left: 1px solid #b6d3c3; background: #fff; color: #14563c; font: inherit; font-weight: 650; padding: 7px 18px; min-height: 36px; cursor: pointer; }
+.count-toggle button[aria-pressed="true"] { background: #1a6848; color: #fff; }
+.count-toggle button:focus-visible { outline: 2px solid #1a6848; outline-offset: -3px; }
+.ct-unit { font-size: .82rem; color: var(--ink-soft, #6b6558); }
+@media (max-width: 700px) {
+  .count-toggle { width: 100%; }
+  .count-toggle .ct-label { padding: 0 8px 0 12px; font-size: .7rem; }
+  .count-toggle button { flex: 1; min-height: 44px; }
+}
+
+/* original spelling from the source sheet, shown when the display name was normalized */
+.sub.aka { display: block; font-size: .74rem; font-style: italic; color: var(--ink-soft, #6b6558); margin-top: 2px; }
+
+/* Stats layout: cards and chart panel never overlap. Stacked by default; side by side only when there is room.
+   Every grid child gets min-width:0 so wide numbers or the year bars cannot push past their own box. */
+.stats { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.stats > * { min-width: 0; }
+@media (min-width: 1180px) {
+  .stats { grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); align-items: stretch; }
+}
+.stat-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stat-card { min-width: 0; overflow: hidden; }
+.stat-card .n { font-size: clamp(1.35rem, 4.2vw, 2rem); overflow-wrap: anywhere; }
+.stat-card.wide { grid-column: 1 / -1; }
+.panel { min-width: 0; overflow: hidden; }
+.panel .tab-pills, .panel .years { max-width: 100%; }
+@media (max-width: 519px) {
+  .stat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) { .mast { margin-left: -16px; margin-right: -16px; } }
+.badge.alldrop { background: #efe9f4; color: #4a2f63; border: 1px solid #c9b8d9; }
+
+
+/* ---- Compact, uniform rows (Dec 11, 2026): notes clamp to two lines behind a More/Less toggle; source links stay tidy ---- */
+.cb .nclamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: .84rem; line-height: 1.4; overflow-wrap: anywhere; }
+table.data td.c-notes .cb .nclamp .note-tag { display: inline; margin: 0 4px 0 0; padding: 0 6px; }
+table.data td.c-notes .cb .nclamp .datenote { display: inline; margin: 0; width: auto; }
+table.data td.c-notes .cb .nclamp .note-tag + .datenote::before, table.data td.c-notes .cb .nclamp .datenote + .datenote::before { content: " "; }
+table.data td.c-notes.is-open .cb .nclamp { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; animation: nclamp-open .2s ease-out; }
+table.data td.c-notes.is-open .cb .nclamp .note-tag { display: inline-block; margin: 0 4px 4px 0; }
+table.data td.c-notes.is-open .cb .nclamp .datenote { display: block; margin-top: 3px; }
+@keyframes nclamp-open { from { opacity: .35; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { table.data td.c-notes.is-open .cb .nclamp { animation: none; } }
+.note-toggle, .lk-toggle { appearance: none; border: 0; background: none; padding: 2px 0; margin-top: 2px; font: inherit; font-size: .78rem; font-weight: 650; color: var(--link, #14563c); cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-align: left; }
+.note-toggle:hover, .lk-toggle:hover { color: var(--pine, #14563c); }
+.note-toggle:focus-visible, .lk-toggle:focus-visible { outline: 2px solid var(--pine, #14563c); outline-offset: 2px; border-radius: 2px; }
+.note-toggle[hidden], .lk-rest[hidden] { display: none; }
+.lk-rest { display: block; }
+td.links a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
+@media (min-width: 701px) {
+  td.c-notes { min-width: 190px; max-width: 215px; }
+}
+@media (min-width: 1100px) {
+  td.c-notes { min-width: 196px; max-width: 205px; }
+  td.links a { max-width: 112px; }
+}
+@media (max-width: 700px) {
+  table.data td.links a { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; max-width: 100%; }
+  .note-toggle, .lk-toggle { padding: 8px 0; min-height: 36px; }
+}
+
+@media (min-width: 701px) {
+  .pair { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+}
+
+/* Date range filter (quick range + from/to), sits after Clear filters */
+.date-range { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-left: 6px; padding-left: 14px; border-left: 1px solid var(--rule); }
+.field input[type="date"] {
+  font: inherit;
+  font-size: .92rem;
+  padding: 6px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  height: 38px;
+  min-width: 0;
+  max-width: 160px;
+}
+@media (max-width: 700px) {
+  .date-range { margin-left: 0; padding-left: 0; border-left: 0; width: 100%; }
+  .field input[type="date"] { max-width: 44vw; }
+}
+
+/* ---- CSW brand match: deep navy + athletic gold (X logo/header), 12/19/2026 ---- */
+:root {
+  --navy: #0f1e36;
+  --navy-2: #16294a;
+  --navy-3: #22375c;
+  --agold: #d99b26;
+  --agold-soft: #f1cf86;
+  --paper: #f3f4f7;
+  --paper-2: #e6e9ef;
+  --card: #ffffff;
+  --ink: #141a26;
+  --ink-soft: #55607a;
+  --rule: #d9dde6;
+  --rule-strong: #b9c0cf;
+  --pine: #0f1e36;
+  --pine-2: #1b3157;
+  --pine-3: #2a4573;
+  --gold: #d99b26;
+  --gold-soft: #f1cf86;
+  --link: #1b3f73;
+  --link-hover: #0f1e36;
+  --shadow: 0 1px 2px rgba(15,30,54,.06), 0 8px 24px rgba(15,30,54,.06);
+}
+:root { --focus: #d99b26; }
+body {
+  background: radial-gradient(1200px 400px at 50% -80px, rgba(255,255,255,.7), transparent 60%), var(--paper);
+}
+
+/* Masthead */
+.mast {
+  position: relative;
+  background-color: var(--navy);
+  background-image:
+    radial-gradient(ellipse 520px 260px at 100% 50%, transparent 0 58%, rgba(150,180,225,.10) 58.4% 59%, transparent 59.4%),
+    radial-gradient(ellipse 380px 190px at 100% 50%, transparent 0 58%, rgba(150,180,225,.07) 58.6% 59.4%, transparent 60%),
+    repeating-linear-gradient(90deg, rgba(150,180,225,.055) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(0deg, rgba(150,180,225,.045) 0 1px, transparent 1px 44px),
+    linear-gradient(115deg, #0b1830 0%, #0f1e36 45%, #122444 100%);
+  color: #f4f6fa;
+  border-bottom: 4px solid var(--agold);
+  padding: 26px 20px 28px;
+}
+.mast::before {
+  content: "";
+  position: absolute; inset: 0 auto 0 0; width: 120px; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(150,180,225,.10) 0 1px, transparent 1px 12px),
+    linear-gradient(90deg, rgba(150,180,225,.10), transparent);
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent);
+  mask-image: linear-gradient(90deg, #000, transparent);
+}
+.mast-inner { position: relative; }
+.brand-row { display: flex; align-items: center; gap: 18px; }
+.brand-logo {
+  flex: 0 0 auto;
+  width: 64px; height: 64px;
+  border-radius: 14px;
+  border: 1px solid rgba(217,155,38,.55);
+  box-shadow: 0 0 0 3px rgba(217,155,38,.10), 0 6px 18px rgba(0,0,0,.35);
+  display: block;
+}
+.brand-text { flex: 1 1 auto; min-width: 0; }
+.mast .kicker { color: var(--agold-soft); margin: 0 0 6px; letter-spacing: .14em; }
+.mast h1 {
+  font-family: var(--sans);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+  color: #ffffff;
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  line-height: 1.05;
+  margin: 0 0 6px;
+}
+.mast .brand-name {
+  margin: 0 0 4px;
+  font-family: var(--sans);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #ffffff;
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  line-height: 1.05;
+}
+.docpage .mast h1 {
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: #dbe3f0;
+  margin: 0;
+}
+.mast .subtitle {
+  font-family: var(--sans);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  font-size: clamp(.78rem, 1.3vw, .95rem);
+  color: var(--agold);
+  margin: 0;
+}
+.follow-x {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px 9px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--agold);
+  background: rgba(217,155,38,.12);
+  color: #ffffff;
+  font-size: .92rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1;
+  transition: background .15s, color .15s;
+}
+.follow-x strong { font-weight: 750; color: var(--agold-soft); }
+.follow-x .x-ico { color: #ffffff; flex: 0 0 auto; }
+.follow-x:hover { background: var(--agold); color: var(--navy); }
+.follow-x:hover strong, .follow-x:hover .x-ico { color: var(--navy); }
+.follow-x:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+.gold-rule {
+  height: 2px;
+  margin: 18px 0 16px;
+  background: linear-gradient(90deg, var(--agold) 0%, rgba(217,155,38,.85) 38%, rgba(217,155,38,0) 100%);
+}
+.mast .byline { color: #c9d2e3; }
+.mast .byline a, .mast .toplinks a { color: var(--agold-soft); }
+.mast .toplinks { color: #c9d2e3; }
+.mast .lede { color: #e3e8f1; }
+.mast .lede strong { color: #fff; }
+
+/* Accents across the page */
+.pill:hover { border-color: var(--navy-3); background: #eef1f6; }
+.pill[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.pill[aria-pressed="true"] .count { color: var(--agold-soft); }
+.year-col .bar, .year-col .bar.add { background: var(--navy-3); }
+.year-col:hover .bar.add, .year-col[aria-pressed="true"] .bar.add { background: var(--navy); }
+.year-col[aria-pressed="true"] .bar, .year-col .bar.rein, .year-col[aria-pressed="true"] .bar.rein { background: var(--agold); }
+.controls { background: rgba(243,244,247,.97); }
+.search:focus, .field select:focus, .field input[type="date"]:focus { border-color: var(--navy-3); }
+table.data th { background: #eef1f6; color: #3d4760; }
+table.data tbody tr:hover { background: #f3f5f9; }
+table.data th .arrow { color: var(--agold); }
+.note-tag { background: #eceff4; color: #2d3648; }
+.sp { background: #eceff4; color: #1f2940; }
+.sp:hover { background: #dfe4ee; }
+.sport-btn { color: var(--navy-2); }
+.sport-btn:hover { color: var(--navy); }
+.credit-box { background: #fdf8ec; border-color: #ead9ab; border-left-color: var(--agold); }
+.credit-box h2 { color: var(--navy); }
+.credit-box.diff { background: var(--card); border-color: var(--rule); border-left-color: var(--navy-3); }
+.badge.csw { background: #fdf1d6; color: #6b4a00; border-color: #e6c476; }
+.toggle[aria-pressed="true"] { background: #fdf1d6; border-color: #d3a94f; color: #4a3400; }
+.wn-inner { background: #f7f8fb; border-color: var(--rule-strong); border-left-color: var(--navy); }
+.whats-new h2 { color: var(--navy); }
+.wn-list li { border-top-color: #e3e6ee; }
+.wn-list a:hover { color: var(--navy); }
+.school-bar { background: #eef2f8; border-color: #c3cde0; border-left-color: var(--navy); color: var(--navy); }
+.school-bar .sb-sep { color: #5d6c8a; }
+.school-bar .sb-clear { border-color: var(--navy); color: var(--navy); }
+.school-bar .sb-clear:hover { background: var(--navy); color: #fff; }
+.school-bar .sb-alt { color: #46536e; }
+.count-toggle { border-color: var(--navy); }
+.count-toggle .ct-label { color: #46536e; }
+.count-toggle button { border-left-color: #c3cde0; color: var(--navy); }
+.count-toggle button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.count-toggle button:focus-visible { outline-color: var(--navy); }
+.docpage table.doc th { background: #eef1f6; }
+.docpage code { background: #eceff4; }
+footer.site { border-top: 2px solid var(--agold); color: #4d5770; }
+footer.site a.x-link { font-weight: 650; color: var(--navy); text-decoration: none; white-space: nowrap; }
+footer.site a.x-link:hover { text-decoration: underline; }
+.x-ico.sm { width: 12px; height: 12px; vertical-align: -1px; margin-right: 4px; }
+
+@media (max-width: 700px) {
+  .mast { padding: 20px 16px 22px; }
+  .brand-row { flex-wrap: wrap; gap: 12px 14px; }
+  .brand-logo { width: 56px; height: 56px; border-radius: 12px; }
+  .brand-text { flex: 1 1 calc(100% - 72px); }
+  .mast .kicker { font-size: 10px; letter-spacing: .1em; }
+  .follow-x { margin-left: 70px; padding: 8px 14px 8px 12px; font-size: .88rem; }
+  .gold-rule { margin: 14px 0 12px; }
+}
+
+/* ---- Suggestion links (12/19/2026) ---- */
+.suggest-note {
+  margin: 10px 2px 0;
+  font-size: .84rem;
+  color: var(--ink-soft, #55607a);
+  text-align: right;
+}
+.suggest-note a {
+  color: var(--navy, #0f1e36);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--agold, #d99b26);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.suggest-note a:hover { color: #8a5f0c; }
+@media (max-width: 700px) {
+  .suggest-note { text-align: left; margin-top: 8px; font-size: .82rem; }
+  .mast .toplinks { line-height: 1.7; }
+}
+
+/* PCSA benchmark (shown only once PCSA_SIGNED_DATE is set in build_site.py) */
+.toggle.pcsa-toggle[hidden] { display: none !important; }
+.toggle.pcsa-toggle { border-color: #d3a94f; }
+tr.pcsa-divider td { padding: 0 !important; border: 0 !important; background: transparent !important; }
+table.data tbody tr.pcsa-divider:hover { background: transparent; }
+.pcsa-div-inner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0; padding: 9px 14px; background: linear-gradient(90deg, #0f1e36 0%, #16294a 100%); color: #f4f6fa; border-top: 3px solid #d99b26; border-bottom: 3px solid #d99b26; border-radius: 6px; font-size: .9rem; }
+.pcsa-div-badge { display: inline-block; background: #d99b26; color: #0f1e36; font-weight: 800; font-size: .7rem; letter-spacing: .08em; padding: 2px 8px; border-radius: 999px; }
+.pcsa-div-text strong { color: #f1cf86; }
+.pcsa-div-note { color: #c9d2e3; font-size: .82rem; }
+.pcsa-div-link { margin-left: auto; color: #f1cf86; font-weight: 600; white-space: nowrap; }
+.pcsa-div-link:hover { color: #fff; }
+@media (max-width: 700px) {
+  table.data tr.pcsa-divider { display: block; padding: 6px 0; border-bottom: 0; }
+  table.data tr.pcsa-divider td { display: block; padding: 0 !important; }
+  table.data tr.pcsa-divider td::before { content: none; display: none; }
+  .pcsa-div-inner { gap: 6px 8px; padding: 8px 10px; font-size: .84rem; }
+  .pcsa-div-link { margin-left: 0; }
+}
+.pcsa .pcsa-scope { background: #f7f8fb; border: 1px solid var(--rule-strong); border-left: 5px solid var(--navy, #0f1e36); border-radius: 8px; padding: 10px 14px; margin: 14px 0 4px; font-size: .95rem; }
+.pcsa .pcsa-links a { overflow-wrap: anywhere; word-break: break-word; }
+.pcsa .pcsa-links li a { color: var(--navy, #0f1e36); text-decoration: none; }
+.pcsa .pcsa-links li a:hover { text-decoration: underline; }
+.pcsa .pcsa-links li a .src { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---- Power 4 (+ Notre Dame) filter + info note ---- */
+.toggle-info-wrap { position: relative; display: inline-flex; align-items: center; gap: 4px; }
+.info-btn { appearance: none; flex: 0 0 auto; width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid var(--rule-strong); background: #fff; color: var(--ink-soft); font: italic 700 .82rem/1 Georgia, "Times New Roman", serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.info-btn:hover, .info-btn[aria-expanded="true"] { border-color: #c9a550; background: #fdf1d6; color: #4a3400; }
+.info-btn:focus-visible, .toggle:focus-visible { outline: 2px solid var(--focus, #c45c12); outline-offset: 2px; }
+.info-pop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 60; width: 320px; max-width: calc(100vw - 24px); box-sizing: border-box; background: var(--card, #fffcf6); color: var(--ink); border: 1px solid var(--rule-strong); border-top: 3px solid var(--gold, #a37b2e); border-radius: 8px; box-shadow: 0 8px 24px rgba(27,23,18,.18); padding: 12px 34px 12px 14px; font-size: .86rem; line-height: 1.45; text-align: left; }
+.info-pop[hidden] { display: none !important; }
+.info-pop strong { display: block; margin-bottom: 4px; font-size: .9rem; }
+.info-pop p { margin: 0; }
+.info-pop-close { position: absolute; top: 4px; right: 6px; appearance: none; border: 0; background: transparent; font-size: 1.3rem; line-height: 1; color: var(--ink-soft); cursor: pointer; padding: 4px 6px; }
+@media (max-width: 700px) {
+  .info-btn { width: 32px; height: 32px; font-size: .9rem; }
+  .info-pop { width: 290px; }
+}
+
+/* PCSA Watch page */
+.pcsa .pcsa-status { background: #fdf6e3; border: 1px solid #e2c06a; border-left: 6px solid var(--agold, #d99b26); border-radius: 10px; padding: 14px 18px 12px; margin: 22px 0 6px; box-shadow: var(--shadow); }
+.pcsa .pcsa-status.signed { background: #eef5ef; border-color: #9cc4a4; border-left-color: #1a6848; }
+.pcsa .pcsa-status .pcsa-label { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #6b4a00; margin: 0 0 4px; }
+.pcsa .pcsa-status.signed .pcsa-label { color: #14573b; }
+.pcsa .pcsa-status h2 { margin: 0 0 8px; font-family: var(--serif); font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--navy, #0f1e36); }
+.pcsa .pcsa-status p { margin: 0 0 8px; max-width: 80ch; }
+.pcsa p, .pcsa li { max-width: 82ch; }
+.pcsa ol.pcsa-timeline { list-style: none; margin: 10px 0 8px; padding: 0 0 0 22px; border-left: 3px solid var(--agold, #d99b26); }
+.pcsa ol.pcsa-timeline li { position: relative; margin: 0 0 14px; padding: 0; }
+.pcsa ol.pcsa-timeline li::before { content: ""; position: absolute; left: -30px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: var(--navy, #0f1e36); border: 3px solid var(--agold, #d99b26); box-sizing: border-box; }
+.pcsa ol.pcsa-timeline li.pending::before { background: #fff; border-style: dashed; }
+.pcsa ol.pcsa-timeline .tl-date { display: block; font-weight: 800; color: var(--navy, #0f1e36); }
+.pcsa .pcsa-cards { display: grid; gap: 14px; grid-template-columns: 1fr; margin: 12px 0 6px; }
+@media (min-width: 900px) { .pcsa .pcsa-cards { grid-template-columns: 1fr 1fr 1fr; } }
+.pcsa .pcsa-card { background: var(--card, #fff); border: 1px solid var(--rule); border-top: 5px solid var(--navy, #0f1e36); border-radius: 10px; padding: 14px 16px 10px; box-shadow: var(--shadow); }
+.pcsa .pcsa-card h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 1.05rem; color: var(--navy, #0f1e36); }
+.pcsa .pcsa-card p { margin: 0 0 8px; font-size: .93rem; max-width: none; }
+/* .pcsa-num (not .num): style.css has .num { text-align: right !important } for table number columns, which pushed the digits to the circle edge */
+.pcsa .pcsa-card .pcsa-num { display: inline-grid; place-items: center; box-sizing: border-box; width: 26px; height: 26px; padding: 0; margin: 0 6px 0 0; background: var(--agold, #d99b26); color: var(--navy, #0f1e36); font-family: var(--sans); font-weight: 800; font-size: .85rem; line-height: 1; text-align: center !important; border-radius: 50%; font-variant-numeric: tabular-nums; flex: 0 0 auto; vertical-align: middle; }
+.pcsa .pcsa-links { list-style: none; padding: 0; margin: 8px 0; }
+.pcsa .pcsa-links li { background: var(--card, #fff); border: 1px solid var(--rule); border-left: 5px solid var(--navy, #0f1e36); border-radius: 8px; padding: 9px 14px; margin: 0 0 8px; }
+.pcsa .pcsa-links .src { font-weight: 700; color: var(--navy, #0f1e36); }
+.pcsa .pcsa-note { font-size: .85rem; color: var(--ink-soft); }
+
+/* Watch list draft page */
+.wl-wrap { overflow-x: auto; }
+.docpage table.doc.wl { font-size: .9rem; }
+.docpage table.doc.wl th { background: #0f1e36; color: #f1cf86; border-color: #0f1e36; }
+.docpage table.doc.wl td { background: var(--card); }
+.docpage table.doc.wl tbody tr:nth-child(even) td { background: #f7f8fb; }
+.wl td.wl-school { white-space: nowrap; color: #0f1e36; }
+.wl td.wl-why { min-width: 320px; }
+.wl td.wl-src { min-width: 170px; overflow-wrap: anywhere; }
+.wl td.wl-src a { font-size: .84rem; }
+.wl-tag { display: inline-block; background: #fdf6e3; border: 1px solid #e2c06a; color: #6b4a00; font-weight: 700; font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; margin-right: 6px; white-space: nowrap; }
+.wl-notice { background: #fdf6e3; border: 1px solid #e2c06a; border-left: 6px solid #d99b26; border-radius: 10px; padding: 14px 18px 8px; margin: 22px 0 6px; box-shadow: var(--shadow); }
+.wl-notice .wl-label { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #6b4a00; margin: 0 0 4px; }
+.wl-notice h2 { margin: 0 0 8px !important; font-family: var(--serif); font-size: clamp(1.1rem, 2vw, 1.35rem); color: #0f1e36; }
+.wl-notice p { margin: 0 0 8px; max-width: 85ch; }
+.wl-draft { display: inline-block; margin: 18px 0 0; padding: 3px 10px; border: 1px dashed #b9ae98; border-radius: 6px; font-size: .78rem; color: #5a544a; letter-spacing: .04em; text-transform: uppercase; }
+.docpage h2.wl-h { font-family: var(--sans); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #0f1e36; font-size: 1.05rem; border-bottom: 2px solid #d99b26; padding-bottom: 4px; }
+.wl-intro { color: #3d4556; max-width: 90ch; }
+.wl-back { margin-top: 28px; }
+@media (max-width: 700px) {
+  .wl-wrap { overflow-x: visible; }
+  .docpage table.doc.wl, .docpage table.doc.wl tbody, .docpage table.doc.wl tr, .docpage table.doc.wl td { display: block; width: 100%; }
+  .docpage table.doc.wl thead { display: none; }
+  .docpage table.doc.wl tr { border: 1px solid var(--rule-strong); border-left: 5px solid #0f1e36; border-radius: 8px; margin: 0 0 12px; overflow: hidden; background: var(--card); }
+  .docpage table.doc.wl td { border: 0; border-bottom: 1px solid var(--rule); padding: 6px 10px; }
+  .docpage table.doc.wl td:last-child { border-bottom: 0; }
+  .docpage table.doc.wl td::before { content: attr(data-label); display: block; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #5a544a; }
+  .wl td.wl-why { min-width: 0; }
+}
+</style></head><body><div class="page docpage wl-page"><header class="mast"><div class="mast-inner"><div class="brand-row"><img class="brand-logo" src="csw-logo.jpg" alt="College Sports Watch shield logo" width="64" height="64"><div class="brand-text"><p class="kicker">College Sports Watch &middot; NCAA D1, D2, D3 &amp; NAIA</p><p class="brand-name">College Sports Watch</p><h1>Watch list</h1></div><a class="follow-x" href="https://x.com/CSW_Tracker" target="_blank" rel="noopener noreferrer"><svg class="x-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Follow <strong>@CSW_Tracker</strong></span></a></div><div class="gold-rule" aria-hidden="true"></div><p class="toplinks"><a href="https://collegesportswatch.com/">&larr; Back to the tracker</a></p></div></header>
+
+<section class="wl-notice" aria-label="Watch list notice"><p class="wl-label">Please note</p><h2>These are not confirmed varsity changes.</h2><p>The programs below are <strong>not part of the College Sports Watch adds and drops tracker</strong>. They are unconfirmed reports, club teams, or official school plans that are not final yet, and each one links to its source. A program moves to the <a href="https://collegesportswatch.com/">tracker</a> only when an official, dated school or athletics release confirms it as a varsity addition, drop, or reinstatement.</p></section>
+
+<h2 class="wl-h">Official plans that depend on funding</h2>
+<p class="wl-intro">The school has announced a plan, but says it will go ahead only if a condition is met.</p>
+<div class="wl-wrap"><table class="doc wl">
+<thead><tr><th>School</th><th>Sport</th><th>Division</th><th>Why it&rsquo;s watched</th><th>Source</th></tr></thead>
+<tbody>
+<tr>
+<td class="wl-school" data-label="School"><strong>Valley City State (ND)</strong></td>
+<td data-label="Sport">Men's and women's wrestling</td>
+<td data-label="Division">NAIA</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Depends on funding</span> On Dec 23, 2026, the university announced a fundraising campaign to start men's and women's wrestling, with a target start in 2028&ndash;29. The release says the official launch of both programs depends on raising the startup money, so neither program is confirmed yet.</td>
+<td class="wl-src" data-label="Source"><a href="https://vcsuvikings.com/news/2026/12/23/all-sports-vcsu-announces-fundraising-campaign-to-start-wrestling-programs.aspx" target="_blank" rel="noopener noreferrer">vcsuvikings.com: fundraising campaign release (12/23/2026)</a></td>
+</tr>
+</tbody></table></div>
+
+<h2 class="wl-h">Possible drops and pauses</h2>
+<p class="wl-intro">Reports, or signs on a school's athletics site, that a varsity program may be ending or paused. None has been confirmed by an official school release.</p>
+<div class="wl-wrap"><table class="doc wl">
+<thead><tr><th>School</th><th>Sport</th><th>Division</th><th>Why it&rsquo;s watched</th><th>Source</th></tr></thead>
+<tbody>
+<tr>
+<td class="wl-school" data-label="School"><strong>Salem University (WV)</strong></td>
+<td data-label="Sport">Men's and women's water polo</td>
+<td data-label="Division">NCAA D2 (moving to NAIA in 2027&ndash;28)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Possible drop</span> Salem is moving from NCAA Division II to the NAIA, which does not sponsor water polo. In a Sept 29, 2026 WDTV report, a Salem water polo assistant coach said the school told the team it would be offered only at the club level. Salem's own releases say sport-by-sport plans are still being finalized, and both water polo teams are still listed on the athletics site and competing in 2026&ndash;27.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.wdtv.com/2026/09/29/salem-university-leave-ncaa-division-ii-naia-some-athletes-push-back/" target="_blank" rel="noopener noreferrer">WDTV: Salem University to leave NCAA Division II (9/29/2026)</a><br><a href="https://salemtigers.com/news/2026/9/28/baseball-salem-university-announces-return-to-naia-seeks-to-join-river-states-conference.aspx" target="_blank" rel="noopener noreferrer">salemtigers.com: NAIA announcement (9/28/2026)</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Westminster (PA)</strong></td>
+<td data-label="Sport">Women's acrobatics &amp; tumbling</td>
+<td data-label="Division">NCAA D3</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Possible pause</span> On Dec 5, 2026, the student newspaper, The Holcad, reported that the team is on hold. It quoted President Kathy Richardson saying athletics is assessing the program and &ldquo;will decide on its long-term viability in the coming months&rdquo; after the head coach left. The school has not announced a pause or cut, and a 2027 roster is still posted.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.wcn247.com/holcad_and_campus/campus_community/college-acrobatics-tumbling-team-on-hold-as-athletic-department-struggles-to-fill-coaching-position/article_3b8833c9-7295-4813-8097-0b05fc2e8608.html" target="_blank" rel="noopener noreferrer">The Holcad: acrobatics &amp; tumbling team on hold (12/5/2026)</a><br><a href="https://athletics.westminster.edu/sports/acrobatics-tumbling/roster" target="_blank" rel="noopener noreferrer">athletics.westminster.edu: 2027 roster</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>College of Idaho</strong></td>
+<td data-label="Sport">Women's tennis</td>
+<td data-label="Division">NAIA</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Reported discontinued</span> Around Dec 7, 2026, the tennis coach posted on Instagram that the program was discontinued. The College of Idaho has not released a statement. Women's tennis is no longer listed in the sports menu on the athletics site.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.instagram.com/p/DgqpKGHBHTd" target="_blank" rel="noopener noreferrer">Coach's Instagram post (about 12/7/2026)</a><br><a href="https://yoteathletics.com/" target="_blank" rel="noopener noreferrer">yoteathletics.com: athletics site</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>McDaniel (MD)</strong></td>
+<td data-label="Sport">Men's and women's tennis</td>
+<td data-label="Division">NCAA D3 (Centennial)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Possible silent pause</span> There is no announcement, but men's and women's tennis are no longer listed in the sports menu on McDaniel's athletics site, and the tennis pages show no 2026&ndash;27 season. Both teams competed in 2025&ndash;26.</td>
+<td class="wl-src" data-label="Source"><a href="https://mcdanielathletics.com/" target="_blank" rel="noopener noreferrer">mcdanielathletics.com: athletics site</a><br><a href="https://mcdanielathletics.com/sports/womens-tennis/schedule/2025-26" target="_blank" rel="noopener noreferrer">mcdanielathletics.com: women's tennis schedule</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Westminster University (UT)</strong></td>
+<td data-label="Sport">Men's and women's alpine skiing</td>
+<td data-label="Division">NCAA D2 (RMAC)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Possible silent pause</span> Alpine skiing is no longer listed in the sports menu on Westminster's athletics site. On the other hand, the Rocky Mountain Intercollegiate Ski Association still lists Westminster and its alpine coach, and Westminster competed in alpine at the 2026 NCAA Championships.</td>
+<td class="wl-src" data-label="Source"><a href="https://westminstergriffins.com/" target="_blank" rel="noopener noreferrer">westminstergriffins.com: athletics site</a><br><a href="https://rmisaskiing.com/schools.php" target="_blank" rel="noopener noreferrer">rmisaskiing.com: member schools</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Eastern Michigan</strong></td>
+<td data-label="Sport">Women's swimming &amp; diving</td>
+<td data-label="Division">NCAA D1</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Reported, unconfirmed</span> On Dec 17, 2026, SwimSwam reported that Eastern Michigan swimmers were entering the transfer portal and citing the discontinuation of the program ahead of a May 2027 pool closure. The coach said there were &ldquo;no new developments,&rdquo; and Eastern Michigan has not announced a cut. Women's swimming &amp; diving is still listed on the athletics site.</td>
+<td class="wl-src" data-label="Source"><a href="https://swimswam.com/eastern-michigan-swimmers-enter-ncaa-transfer-portal-flagged-as-discontinuation-of-program/" target="_blank" rel="noopener noreferrer">SwimSwam: Eastern Michigan swimmers enter transfer portal (12/17/2026)</a><br><a href="https://emueagles.com/" target="_blank" rel="noopener noreferrer">emueagles.com: athletics site</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>La Roche University (PA)</strong></td>
+<td data-label="Sport">Women's tennis</td>
+<td data-label="Division">NCAA D3 (AMCC)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Possible silent drop</span> Women's tennis is no longer listed in the sports menu on La Roche's athletics site, and the 2026&ndash;27 schedule page is gone. The team last played in fall 2025. No official release has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.larochesports.com/" target="_blank" rel="noopener noreferrer">larochesports.com: athletics site</a><br><a href="https://www.larochesports.com/sports/wten/2025-26/schedule" target="_blank" rel="noopener noreferrer">larochesports.com: women's tennis 2025&ndash;26 schedule</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Earlham (IN)</strong></td>
+<td data-label="Sport">Men's lacrosse</td>
+<td data-label="Division">NCAA D3 (HCLC)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Possible silent drop</span> Men's lacrosse is no longer listed in the sports menu on Earlham's athletics site, and the 2027 schedule link redirects to the home page. The team last played on Apr 19, 2026. Earlham's Charting Our Future page says decisions regarding athletic teams are in process. No official release discontinuing men's lacrosse has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://goearlham.com/" target="_blank" rel="noopener noreferrer">goearlham.com: athletics site</a><br><a href="https://earlham.edu/charting-our-future/" target="_blank" rel="noopener noreferrer">earlham.edu: Charting Our Future</a></td>
+</tr>
+</tbody></table></div>
+
+<h2 class="wl-h">Club programs with a stated varsity path</h2>
+<p class="wl-intro">The school has said the sport is expected to become varsity, but no confirmed varsity start has been announced.</p>
+<div class="wl-wrap"><table class="doc wl">
+<thead><tr><th>School</th><th>Sport</th><th>Division</th><th>Why it&rsquo;s watched</th><th>Source</th></tr></thead>
+<tbody>
+<tr>
+<td class="wl-school" data-label="School"><strong>UNC Asheville (NC)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D1 (Big South)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Club, varsity planned</span> The school's Feb 3, 2026 release says women's flag football debuts as a club sport in fall 2026, with plans to make it a varsity sport in the future. It is still listed under Club Sports, and no date for moving to varsity has been announced.</td>
+<td class="wl-src" data-label="Source"><a href="https://uncabulldogs.com/news/2026/2/3/general-football-is-back-unc-asheville-athletics-adds-womens-flag-football-as-club-sport-with-pathway-to-varsity-status" target="_blank" rel="noopener noreferrer">uncabulldogs.com: club release (2/3/2026)</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Penn College (PA)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D3 (United East)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Anticipated varsity</span> On Oct 24, 2024, Penn College joined the United East Conference in announcing the anticipated addition of women's flag football as a varsity sport beginning in 2025&ndash;26, with club-level play first in spring 2025. No later Penn College release confirming a varsity team has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://pctwildcats.com/news/2024/10/24/general-penn-college-to-add-womens-flag-football.aspx" target="_blank" rel="noopener noreferrer">pctwildcats.com: anticipated addition release (10/24/2024)</a></td>
+</tr>
+</tbody></table></div>
+
+<h2 class="wl-h">Club programs</h2>
+<p class="wl-intro">Club teams stay on the watch list only when a source links them to eventually becoming varsity.</p>
+<div class="wl-wrap"><table class="doc wl">
+<thead><tr><th>School</th><th>Sport</th><th>Division</th><th>Why it&rsquo;s watched</th><th>Source</th></tr></thead>
+<tbody>
+<tr>
+<td class="wl-school" data-label="School"><strong>Massachusetts Maritime Academy (MA)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D3 (MASCAC)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Club</span> The Women's College Flag Football list includes Massachusetts Maritime with a 2028&ndash;29 start. A head coach job posting described the team as a club program, with varsity status one to two years later.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.womenscollegeflagfootball.com/teams" target="_blank" rel="noopener noreferrer">Women's College Flag Football: teams list</a></td>
+</tr>
+</tbody></table></div>
+
+<h2 class="wl-h">Possible additions not confirmed by the school</h2>
+<p class="wl-intro">A conference, league, list or social media post points to a new program, but the school has not posted an official, dated release confirming it as varsity.</p>
+<div class="wl-wrap"><table class="doc wl">
+<thead><tr><th>School</th><th>Sport</th><th>Division</th><th>Why it&rsquo;s watched</th><th>Source</th></tr></thead>
+<tbody>
+<tr>
+<td class="wl-school" data-label="School"><strong>Oklahoma Wesleyan (OK)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NAIA (KCAC)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Announced on social media only</span> A May 23, 2025 Instagram post by the school, reported by Collegiate Flag Football, said Oklahoma Wesleyan would add women's flag football for spring 2027. The athletics site has a women's flag football page and lists a head coach, but no players or schedule, and the school has not posted a dated release.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.collegiateflagfootball.com/oklahoma-wesleyan-adding-flag-football" target="_blank" rel="noopener noreferrer">Collegiate Flag Football: Oklahoma Wesleyan adding flag football (5/23/2025)</a><br><a href="https://okwueagles.com/sports/womens-flag-football/roster" target="_blank" rel="noopener noreferrer">okwueagles.com: roster page</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Sweet Briar (VA)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D3 (ODAC)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed by a league</span> A Dec 2, 2025 ECAC and New York Jets release listed Sweet Briar, marked with an asterisk, among schools beginning women's flag football in 2027. Later reporting said Sweet Briar was not on the ECAC's confirmed list for spring 2027. Sweet Briar has not announced a program.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.newyorkjets.com/news/jets-ecac-flag-football-league-announcement-12-02-2025" target="_blank" rel="noopener noreferrer">New York Jets: ECAC flag football league announcement (12/2/2025)</a><br><a href="https://www.collegiateflagfootball.com/ecac-confirms-29-teams-for-2027-jjc-montco-and-roosevelt-adding-flag-football" target="_blank" rel="noopener noreferrer">Collegiate Flag Football: ECAC confirms 29 teams for 2027</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Briar Cliff (IA)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NAIA</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Coach job posted</span> In October 2026, Briar Cliff posted a job description for a women's flag football head coach. Collegiate Flag Football noted that Briar Cliff has not announced the addition of flag football.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.collegiateflagfootball.com/womens-college-flag-football-newsletter-for-october-12-2026/" target="_blank" rel="noopener noreferrer">Collegiate Flag Football newsletter (10/12/2026)</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Lackawanna (PA)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D2 (PSAC)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Coach job posted</span> On Nov 23, 2026, Lackawanna posted a job for a part-time women's flag football head coach, with applications due Dec 11, 2026. The posting describes the coach as leading the intercollegiate women's flag football program. The school's own posting has since been taken down, and no Lackawanna release announcing the program has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.workinsports.com/jobs/view/549516737" target="_blank" rel="noopener noreferrer">WorkInSports: head coach posting (11/23/2026)</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Coppin State</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D1 (MEAC)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed as announced</span> The Women's College Flag Football teams list names Coppin State among announced teams for 2027&ndash;28. No Coppin State release announcing a varsity program has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.womenscollegeflagfootball.com/teams" target="_blank" rel="noopener noreferrer">Women's College Flag Football: teams list</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Northern Arizona (AZ)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D1 (Big Sky)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed as announced</span> The Women's College Flag Football teams list names Northern Arizona among announced teams, with its timeline to be determined. No Northern Arizona release announcing a varsity program has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.womenscollegeflagfootball.com/teams" target="_blank" rel="noopener noreferrer">Women's College Flag Football: teams list</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Bowie State (MD)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D2 (CIAA)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed by conference</span> On Jan 16, 2026, the CIAA announced that women's flag football joins its lineup as an official CIAA varsity sport in the 2026-2027 season. The Women's College Flag Football teams list includes Bowie State among CIAA varsity teams. No Bowie State release confirming its own team as varsity has been found. Bowie State's athletics site lists its flag football schedule under Recreation and Intramural Sports.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.facebook.com/TheCIAA/posts/womens-flag-football-joins-our-lineup-as-an-official-ciaa-varsity-sport-in-the-2/1297806509041386/" target="_blank" rel="noopener noreferrer">CIAA announcement (1/16/2026)</a><br><a href="https://www.womenscollegeflagfootball.com/teams" target="_blank" rel="noopener noreferrer">Women's College Flag Football: teams list</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Claflin (SC)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D2 (CIAA)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed by conference</span> On Jan 16, 2026, the CIAA announced that women's flag football joins its lineup as an official CIAA varsity sport in the 2026-2027 season. The Women's College Flag Football teams list includes Claflin among CIAA varsity teams. No Claflin release confirming its own team as varsity has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.facebook.com/TheCIAA/posts/womens-flag-football-joins-our-lineup-as-an-official-ciaa-varsity-sport-in-the-2/1297806509041386/" target="_blank" rel="noopener noreferrer">CIAA announcement (1/16/2026)</a><br><a href="https://www.womenscollegeflagfootball.com/teams" target="_blank" rel="noopener noreferrer">Women's College Flag Football: teams list</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Fayetteville State (NC)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D2 (CIAA)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed by conference</span> On Jan 16, 2026, the CIAA announced that women's flag football joins its lineup as an official CIAA varsity sport in the 2026-2027 season. The Women's College Flag Football teams list includes Fayetteville State among CIAA varsity teams. No Fayetteville State release confirming its own team as varsity has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.facebook.com/TheCIAA/posts/womens-flag-football-joins-our-lineup-as-an-official-ciaa-varsity-sport-in-the-2/1297806509041386/" target="_blank" rel="noopener noreferrer">CIAA announcement (1/16/2026)</a><br><a href="https://www.womenscollegeflagfootball.com/teams" target="_blank" rel="noopener noreferrer">Women's College Flag Football: teams list</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Johnson C. Smith (NC)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D2 (CIAA)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed by conference</span> On Jan 16, 2026, the CIAA announced that women's flag football joins its lineup as an official CIAA varsity sport in the 2026-2027 season. The Women's College Flag Football teams list includes Johnson C. Smith among CIAA varsity teams. No Johnson C. Smith release confirming its own team as varsity has been found. Johnson C. Smith's athletics site has a 2027 flag football schedule.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.facebook.com/TheCIAA/posts/womens-flag-football-joins-our-lineup-as-an-official-ciaa-varsity-sport-in-the-2/1297806509041386/" target="_blank" rel="noopener noreferrer">CIAA announcement (1/16/2026)</a><br><a href="https://www.womenscollegeflagfootball.com/teams" target="_blank" rel="noopener noreferrer">Women's College Flag Football: teams list</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Livingstone (NC)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D2 (CIAA)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed by conference</span> On Jan 16, 2026, the CIAA announced that women's flag football joins its lineup as an official CIAA varsity sport in the 2026-2027 season. The Women's College Flag Football teams list includes Livingstone among CIAA varsity teams. No Livingstone release confirming its own team as varsity has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.facebook.com/TheCIAA/posts/womens-flag-football-joins-our-lineup-as-an-official-ciaa-varsity-sport-in-the-2/1297806509041386/" target="_blank" rel="noopener noreferrer">CIAA announcement (1/16/2026)</a><br><a href="https://www.womenscollegeflagfootball.com/teams" target="_blank" rel="noopener noreferrer">Women's College Flag Football: teams list</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Virginia Union (VA)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D2 (CIAA)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed by conference</span> On Jan 16, 2026, the CIAA announced that women's flag football joins its lineup as an official CIAA varsity sport in the 2026-2027 season. The Women's College Flag Football teams list includes Virginia Union among CIAA varsity teams. No Virginia Union release confirming its own team as varsity has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.facebook.com/TheCIAA/posts/womens-flag-football-joins-our-lineup-as-an-official-ciaa-varsity-sport-in-the-2/1297806509041386/" target="_blank" rel="noopener noreferrer">CIAA announcement (1/16/2026)</a><br><a href="https://www.womenscollegeflagfootball.com/teams" target="_blank" rel="noopener noreferrer">Women's College Flag Football: teams list</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Winston-Salem State (NC)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D2 (CIAA)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed by conference</span> On Jan 16, 2026, the CIAA announced that women's flag football joins its lineup as an official CIAA varsity sport in the 2026-2027 season. The Women's College Flag Football teams list includes Winston-Salem State among CIAA varsity teams. No Winston-Salem State release confirming its own team as varsity has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://www.facebook.com/TheCIAA/posts/womens-flag-football-joins-our-lineup-as-an-official-ciaa-varsity-sport-in-the-2/1297806509041386/" target="_blank" rel="noopener noreferrer">CIAA announcement (1/16/2026)</a><br><a href="https://www.womenscollegeflagfootball.com/teams" target="_blank" rel="noopener noreferrer">Women's College Flag Football: teams list</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Allen (SC)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D2 (SIAC)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed by conference</span> The SIAC lists Allen on its 2027 women's flag football standings without the (C) club mark. Allen's athletics site has a blank women's flag football page with no stories, roster or schedule. No official school release announcing varsity women's flag football has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://thesiac.com/standings.aspx?path=wflag" target="_blank" rel="noopener noreferrer">SIAC 2027 standings</a><br><a href="https://auyellowjackets.com/sports/womens-flag-football" target="_blank" rel="noopener noreferrer">auyellowjackets.com: sport page</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Central State (OH)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D2 (SIAC)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed by conference</span> The SIAC lists Central State on its 2027 women's flag football standings without the (C) club mark. No official school release announcing varsity women's flag football has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://thesiac.com/standings.aspx?path=wflag" target="_blank" rel="noopener noreferrer">SIAC 2027 standings</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Kentucky State University</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D2 (SIAC)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed by conference</span> The SIAC lists Kentucky State on its 2027 women's flag football standings without the (C) club mark. No official school release announcing varsity women's flag football has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://thesiac.com/standings.aspx?path=wflag" target="_blank" rel="noopener noreferrer">SIAC 2027 standings</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Lane (TN)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D2 (SIAC)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed by conference</span> The SIAC lists Lane on its 2027 women's flag football standings without the (C) club mark. No official school release announcing varsity women's flag football has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://thesiac.com/standings.aspx?path=wflag" target="_blank" rel="noopener noreferrer">SIAC 2027 standings</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>LeMoyne-Owen (TN)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D2 (SIAC)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed by conference</span> The SIAC lists LeMoyne-Owen on its 2027 women's flag football standings without the (C) club mark. No official school release announcing varsity women's flag football has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://thesiac.com/standings.aspx?path=wflag" target="_blank" rel="noopener noreferrer">SIAC 2027 standings</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Miles College (AL)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D2 (SIAC)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed by conference</span> The SIAC lists Miles on its 2027 women's flag football standings without the (C) club mark. Miles announced on Sept 13, 2026 that it is launching women's flag football as a competitive club sport in spring 2027. No later Miles release has moved it to varsity.</td>
+<td class="wl-src" data-label="Source"><a href="https://thesiac.com/standings.aspx?path=wflag" target="_blank" rel="noopener noreferrer">SIAC 2027 standings</a><br><a href="https://milesgoldenbears.com/news/2026/9/13/womens-flag-football-miles-to-start-womens-flag-football-program.aspx" target="_blank" rel="noopener noreferrer">Miles: club launch (9/13/2026)</a></td>
+</tr>
+<tr>
+<td class="wl-school" data-label="School"><strong>Tuskegee (AL)</strong></td>
+<td data-label="Sport">Women's flag football</td>
+<td data-label="Division">NCAA D2 (SIAC)</td>
+<td class="wl-why" data-label="Why it's watched"><span class="wl-tag">Listed by conference</span> The SIAC lists Tuskegee on its 2027 women's flag football standings without the (C) club mark. A Dec 1, 2026 Instagram post from Tuskegee invited women to a flag football interest meeting but did not say whether the team would be varsity. No official school release announcing varsity women's flag football has been found.</td>
+<td class="wl-src" data-label="Source"><a href="https://thesiac.com/standings.aspx?path=wflag" target="_blank" rel="noopener noreferrer">SIAC 2027 standings</a><br><a href="https://www.instagram.com/tuskegeeuniversity/p/DgaS1d6NrQ6/" target="_blank" rel="noopener noreferrer">Tuskegee Instagram post (12/1/2026)</a></td>
+</tr>
+</tbody></table></div>
+
+<p class="wl-back"><a href="https://collegesportswatch.com/">&larr; Back to the College Sports Watch tracker</a></p>
+<footer class="site"><a href="https://collegesportswatch.com/">&larr; Back to the tracker</a> &middot; Data originated with Stephen W. Dittmore, PhD&rsquo;s <a href="https://docs.google.com/spreadsheets/d/1P6J6X3zZDJoXpcOJmI_uIUTF-TYRiL-aoMiD2tzlhk8/">College Sport Cuts/Additions sheet</a>. Contact: <a href="mailto:contact@collegesportswatch.com">contact@collegesportswatch.com</a> &middot; <a class="x-link" href="https://x.com/CSW_Tracker" target="_blank" rel="noopener noreferrer"><svg class="x-ico sm" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@CSW_Tracker on X</a>.</footer></div></body></html>
